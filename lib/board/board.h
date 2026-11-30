@@ -8,12 +8,12 @@
 
 namespace pins {
 // 1.8" TFT screen (128 x 160)
-constexpr int TFT_RST  = 20;  // also native-USB D+ (see docs/board.md)
+constexpr int TFT_RST  = 20;  // also native-USB D+ (see docs/SCHEMATIC.md)
 constexpr int TFT_CS   = 3;
 constexpr int TFT_DC   = 47;
 constexpr int TFT_MOSI = 21;  // "DIN" on the screen
 constexpr int TFT_SCLK = 45;  // "CLK" on the screen
-constexpr int TFT_BL   = 19;  // backlight, also native-USB D- (see docs/board.md)
+constexpr int TFT_BL   = 19;  // backlight, also native-USB D- (see docs/SCHEMATIC.md)
 
 // INMP441 microphone (I2S)
 constexpr int MIC_SD  = 42;
