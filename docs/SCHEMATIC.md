@@ -108,6 +108,8 @@ OV3660, ESP32-S3-EYE pin map: XCLK 15, SIOD(SDA) 4, SIOC(SCL) 5, VSYNC 6, HREF 7
 
 ## Free pins
 
+Short version for everyday use: [FREE_PINS.md](FREE_PINS.md).
+
 Every GPIO the DevKit brings out, and who uses it:
 
 | GPIO | Used by | Free? |
