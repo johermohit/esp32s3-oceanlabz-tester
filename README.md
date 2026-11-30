@@ -80,7 +80,7 @@ Copilot already knows this board: `.github/copilot-instructions.md` tells it the
 - `src/<program>/main.cpp`: one folder per program.
 - `lib/board/board.h`: every pin on the board.
 - `lib/board/screen.h`: the screen driver letter and colours.
-- `docs/board.md`: board details, jumpers and where the pin numbers came from.
+- `docs/SCHEMATIC.md`: the confirmed pin map, block diagram, jumpers and **free pins**.
 - `platformio.ini`: the list of programs.
 
 The screen driver for letter A is based on [Adafruit_QDTech](https://github.com/zigwart/Adafruit_QDTech) (MIT), which is based on Adafruit's ST7735 library.
