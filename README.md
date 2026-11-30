@@ -9,6 +9,7 @@ Open this folder in VS Code, pick a program, press Upload. That's it.
 |---|---|
 | `full_test` | **Everything on one screen:** mic level, touch pads (GPIO4-7), speaker test, and a megaphone that plays the mic back 2 seconds later. Press **BOOT** to switch mode. |
 | `camera_check` | Short, safe camera test: reads the camera chip, takes 3 pictures, shows one, then switches the camera off. **Run this before `camera_mic`.** |
+| `camera_stream` | Sends the camera picture and mic level to your Mac over the USB cable. See **Watch the camera on your Mac** below. |
 | `camera_mic` | Camera picture on the top half, a mic ring on the bottom. Make noise: the picture tints red, glitches, then inverts. |
 | `board_check` | Tests the screen. Shows red, green, blue, then a big letter (A, B, C, D) for each screen driver. **Run this first.** |
 | `hello_screen` | Writes "Hello!" and a counter on the screen. The simplest program to start editing. |
@@ -38,6 +39,17 @@ Open this folder in VS Code, pick a program, press Upload. That's it.
 #define SCREEN_DRIVER 'A'
 ```
 All the other programs use that setting.
+
+## Watch the camera on your Mac
+
+1. Upload `camera_stream` (camera ribbon plugged in).
+2. In the terminal, from this folder:
+```bash
+~/.platformio/penv/bin/python tools/cam_viewer.py
+```
+3. Your browser opens with the live picture and a mic bar underneath. Stop with Ctrl+C.
+
+Close the PlatformIO serial monitor first: only one program can use the USB port at a time.
 
 ## Touch pads
 
