@@ -97,13 +97,14 @@ OV3660, ESP32-S3-EYE pin map: XCLK 15, SIOD(SDA) 4, SIOC(SCL) 5, VSYNC 6, HREF 7
 - Back legend: `~` = camera pin, `≈` = SD card pin, `*` = PSRAM pin (marks next to the pin numbers).
 - LEDs: ON, TX, RX, **IO2** (single LED on GPIO2), **48** (RGB LED on GPIO48).
 - Buttons: BOOT (GPIO0), EN/RST.
-- GPIO35, 36, 37 = PSRAM (marked PSRAM on the expansion board too). Never use.
+- GPIO35, 36, 37 = PSRAM (marked `*` on the DevKit and PSRAM on the expansion board). Never use.
+- GPIO38, 39, 40 = microSD slot on the back of the DevKit (marked on the DevKit next to the pin numbers).
 - GPIO43/44 = UART TX/RX = the serial monitor through the USB-UART port.
 
 ### Fitting and power - TESTED
 - DevKit has 20 pins per side, the expansion board 22 holes: leave **one empty hole at both ends on both sides**. Off by one = nothing works.
 - Use only the **USB-UART** port with one cable.
-- Expansion board has a **VCC RAIL JUMPER (3V3 / 5V)**: it sets the voltage on the "VCC RAIL" row of the GPIO headers (PRINTED; what else it feeds is not confirmed).
+- Expansion board has a **VCC RAIL JUMPER (3V3 / 5V)**: it sets the voltage on the "VCC RAIL" row of the GPIO headers (PRINTED; what else it feeds is not confirmed). On this kit the cap is on the **3V3** side.
 - Screen module solder jumper **J1**: open = VCC needs 5 V, shorted = 3.3 V. In this kit the screen works as delivered.
 
 ## Free pins
@@ -121,12 +122,11 @@ Every GPIO the DevKit brings out, and who uses it:
 | 4-13, 15-18 | Camera | **Free when the camera is unplugged** (4-13 are touch pins) |
 | 35, 36, 37 | PSRAM | Never |
 | 43, 44 | Serial monitor (USB-UART) | Only if you give up the serial monitor |
-| **38, 39, 40** | Nothing in our code | **FREE** (check the DevKit's `≈` marks: if they are on 38-40, they also go to the microSD slot, so do not use the SD card at the same time) |
+| **38, 39, 40** | microSD slot on the DevKit (marked on the DevKit, PRINTED) | **Free if the SD card is not used** |
 | **48** | RGB LED on the DevKit | **Free as an output**: great as a status light |
 
 **Summary:**
-- **With everything running (screen, mic, amp, camera): GPIO38, 39, 40 are free, plus GPIO48 for the RGB LED and GPIO0 as a button.**
+- **With everything running (screen, mic, amp, camera): GPIO38, 39, 40 are free as long as the microSD card is not used, plus GPIO48 for the RGB LED and GPIO0 as a button.**
 - **Without the camera:** add GPIO4-13 and 15-18 (14 more pins; 4-13 work as touch pads).
 
 ## Still open
-- Which pins carry the DevKit's `≈` (SD card) marks.

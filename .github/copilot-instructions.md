@@ -9,7 +9,7 @@ The user is a musician learning electronics, not a programmer. Explain changes i
 
 ## Hardware rules (important)
 - The full confirmed pin map is in `docs/SCHEMATIC.md`, the free pins in `docs/FREE_PINS.md`. Read it before choosing pins.
-- Free pins for new parts: GPIO38, 39, 40 (unless the DevKit's SD card is used); GPIO48 is the DevKit's RGB LED; GPIO4-13 and 15-18 only when the camera is unplugged.
+- Free pins for new parts: GPIO38, 39, 40 (they also go to the DevKit's microSD slot: never use both); GPIO48 is the DevKit's RGB LED; GPIO4-13 and 15-18 only when the camera is unplugged.
 - Always use the pin names from `lib/board/board.h` (`pins::TFT_CS`, `pins::MIC_SD`, ...). Never hard-code other GPIO numbers for the screen, mic or speaker.
 - Screen: call `auto& tft = screenBegin();` then use Adafruit_GFX calls (`fillScreen`, `setCursor`, `print`, `fillRect`, `drawLine`...). Size 128 x 160, portrait. Colours are in `screen.h`. Drawing is slow (software SPI): redraw only the parts that change, not the whole screen every frame.
 - Do not use hardware SPI or TFT_eSPI for the screen; the driver in `screen.cpp` is the one that works on this board.

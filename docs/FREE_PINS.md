@@ -7,9 +7,11 @@ Full details and sources: [SCHEMATIC.md](SCHEMATIC.md).
 
 | GPIO | Use it for |
 |---|---|
-| **38, 39, 40** | Anything: buttons, knobs, sensors, LEDs, MIDI. Your three fully free pins. |
+| **38, 39, 40** | Buttons, knobs, sensors, LEDs, MIDI, **as long as you do not use the microSD card**. The DevKit marks these three as SD card pins (they also go to the card slot on its back). |
 | **48** | The RGB LED on the DevKit. Use it as a status light; do not wire anything else to it. |
 | **0** | The BOOT button. Read it as an extra button in your programs. |
+
+So with everything running, the only pins with nothing on them are 38, 39, 40, and only while no SD card is in use.
 
 ## With the camera unplugged, you also get
 
@@ -22,7 +24,7 @@ Full details and sources: [SCHEMATIC.md](SCHEMATIC.md).
 
 | GPIO | Why |
 |---|---|
-| 35, 36, 37 | Used inside the chip for memory (PSRAM) |
+| 35, 36, 37 | Used inside the chip for memory (PSRAM), marked `*` on the DevKit |
 | 43, 44 | Serial monitor (only usable if you give up the monitor) |
 | 1, 2, 42 | Mic |
 | 14, 41, 46 | Speaker amp |
@@ -32,7 +34,7 @@ Full details and sources: [SCHEMATIC.md](SCHEMATIC.md).
 
 - The free pins are on the expansion board's side headers. Each GPIO there has a row of three pins: **GPIO, VCC, GND**, so a sensor plugs straight in.
 - The **VCC RAIL JUMPER** (3V3 or 5V) sets the voltage on the VCC row. Keep it on **3V3** unless a part needs 5 V.
-- **Check first:** if the DevKit marks 38, 39 or 40 with `≈` (the SD card symbol), those pins also go to the microSD slot. Then do not use the SD card and those pins at the same time.
+- **38, 39, 40 also go to the DevKit's microSD slot** (marked on the DevKit next to the pin numbers). Use them for your own parts, or for the SD card, not both. Leave the card slot empty when you use them.
 
 ## In code
 

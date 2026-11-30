@@ -33,6 +33,7 @@ constexpr int CAM_D0 = 11, CAM_D1 = 9, CAM_D2 = 8, CAM_D3 = 10, CAM_D4 = 12, CAM
 constexpr int RGB_LED = 48;
 constexpr int BOOT_BUTTON = 0;
 
-// Free for your own parts (see docs/SCHEMATIC.md): GPIO38, 39, 40.
+// Free for your own parts (see docs/FREE_PINS.md): GPIO38, 39, 40, only while the DevKit's microSD card is not used
+// (those three also go to the card slot).
 // Also free when the camera is unplugged: GPIO4-13 (touch-capable) and GPIO15-18.
 }  // namespace pins
