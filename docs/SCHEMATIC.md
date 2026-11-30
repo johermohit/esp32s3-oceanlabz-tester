@@ -18,8 +18,8 @@ This file lists only what we have **seen on the boards** or **tested**, and says
 | DevKit | ESP32-S3-WROOM-1 **N16R8** CAM board (16 MB flash, 8 MB PSRAM), board code V1695, microSD slot on the back | SELLER, PRINTED |
 | Camera | **OV3660** (3 MP) on the DevKit's ribbon connector | PRINTED (ribbon), TESTED (`camera_check` picture) |
 | Screen | 1.8" 128 x 160 SPI TFT, QDTech-style module with SD slot and solder jumper J1 | PRINTED, TESTED |
-| Mic | INMP441 I2S microphone module | PRINTED (socket labels) |
-| Amp | MAX98357A I2S amplifier, 4-8 ohm 3 W speaker | PRINTED |
+| Mic | INMP441 I2S microphone module | PRINTED (socket labels), TESTED (megaphone) |
+| Amp | MAX98357A I2S amplifier, 4-8 ohm 3 W speaker | PRINTED, TESTED (megaphone) |
 
 ## Block diagram
 
