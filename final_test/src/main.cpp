@@ -1,4 +1,7 @@
 // FINAL screen test: OceanLabz AI ESP32-S3 Expansion Board v1.2 + its 1.8" 128x160 TFT, screen plugged into the board.
+// Pins CONFIRMED by the board's own silkscreen next to the TFT socket: IO20/TFT_RST, IO3, IO47, IO21, IO45, +, IO19/TFT_BL, GND.
+// GPIO19/20 are the ESP32-S3's native USB pins, so the USB pads are switched off in setup() to free them for BL and RST.
+// The serial console (UART port, GPIO43/44) is free with this pinout, so the test also logs to the monitor at 115200.
 // Pins from OceanLabz's NEWER guide (oceanlabz.com/posts/esp32-s3-expansion, 27 Oct 2026). No serial, no typing: just watch.
 // That guide also says: the 20-pin-per-side CAM DevKit sits in the 22-pin sockets with ONE EMPTY socket at BOTH ends on each
 // side, and the USB OTG port shares GPIO19/20 with the TFT backlight/reset, so program through the USB UART port only.
@@ -8,6 +11,8 @@
 #include <Arduino.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7735.h>
+#include "soc/soc.h"
+#include "soc/usb_serial_jtag_reg.h"
 
 #define TFT_RST  20
 #define TFT_CS    3
@@ -77,11 +82,16 @@ static void show(Adafruit_GFX& d, const char* letter, const char* name) {
   delay(3000);
 }
 
-void setup() { pinMode(TFT_BL, OUTPUT); digitalWrite(TFT_BL, HIGH); }
+void setup() {
+  CLEAR_PERI_REG_MASK(USB_SERIAL_JTAG_CONF0_REG, USB_SERIAL_JTAG_USB_PAD_ENABLE);   // release GPIO19/20 from the USB PHY
+  Serial.begin(115200); delay(500);
+  Serial.println("\nFINAL screen test running. Pins: RST=20 CS=3 DC=47 DIN=21 CLK=45 BL=19");
+  pinMode(TFT_BL, OUTPUT); digitalWrite(TFT_BL, HIGH);
+}
 
 void loop() {
-  qd.begin();                show(qd, "A", "QDTech S6D02A1");
-  st.initR(INITR_BLACKTAB);  show(st, "B", "ST7735 BLACKTAB");
-  st.initR(INITR_GREENTAB);  show(st, "C", "ST7735 GREENTAB");
-  st.initR(INITR_REDTAB);    show(st, "D", "ST7735 REDTAB");
+  Serial.println("A: QDTech S6D02A1");  qd.begin();                show(qd, "A", "QDTech S6D02A1");
+  Serial.println("B: ST7735 BLACKTAB"); st.initR(INITR_BLACKTAB);  show(st, "B", "ST7735 BLACKTAB");
+  Serial.println("C: ST7735 GREENTAB"); st.initR(INITR_GREENTAB);  show(st, "C", "ST7735 GREENTAB");
+  Serial.println("D: ST7735 REDTAB");   st.initR(INITR_REDTAB);    show(st, "D", "ST7735 REDTAB");
 }
