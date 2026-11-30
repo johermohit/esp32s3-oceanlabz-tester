@@ -12,8 +12,8 @@
 | Screen | DIN (MOSI) | 21 | Printed, tested |
 | Screen | CLK | 45 | Printed, tested |
 | Screen | BL (backlight) | 19 | Printed, tested |
-| Mic | SD / WS / SCK | 42 / 1 / 2 | OceanLabz guide, not tested yet |
-| Speaker amp | LRC / DIN / BCLK | 46 / 41 / 14 | OceanLabz guide, not tested yet |
+| Mic | SD / WS / SCK | 42 / 1 / 2 | OceanLabz guide only (no GPIO numbers printed at the mic socket), not tested yet |
+| Speaker amp | LRC / DIN / BCLK | 46 / 41 / 14 | Printed next to the amp socket (+, GND, NC, GAIN, IO41, IO14, IO46) |
 
 Source guide: https://oceanlabz.com/posts/esp32-s3-expansion (Oct 2026). The **older** guide (oceanlabz.in) and the OceanLabz "AI Explorer S3" GitHub repo list **different, wrong pins for this board**: do not use them.
 
