@@ -1,6 +1,7 @@
 // camera_mic: camera on the top half of the screen, a mic animation on the bottom half.
 // The mic drives a filter on the camera picture:
 //   quiet = normal picture, louder = red tint + glitchy shifted rows, very loud = colours invert.
+// Your camera is an OV3660. It runs warm; if it gets too hot to touch, unplug and let it cool.
 // Make noise and watch. The serial monitor prints frames per second and the mic level.
 #include <Arduino.h>
 #include <driver/i2s.h>
@@ -28,14 +29,22 @@ static bool cameraBegin() {
   c.pin_xclk = CAM_XCLK; c.pin_pclk = CAM_PCLK; c.pin_vsync = CAM_VSYNC; c.pin_href = CAM_HREF;
   c.pin_sccb_sda = CAM_SIOD; c.pin_sccb_scl = CAM_SIOC;
   c.pin_pwdn = -1; c.pin_reset = -1;
-  c.xclk_freq_hz = 20000000;
+  c.xclk_freq_hz = 10000000;            // 10 MHz: runs cooler than 20 MHz, plenty for this small picture
   c.ledc_timer = LEDC_TIMER_0; c.ledc_channel = LEDC_CHANNEL_0;
   c.pixel_format = PIXFORMAT_RGB565;
   c.frame_size = FRAMESIZE_QQVGA;        // 160 x 120
   c.fb_count = 2;
   c.fb_location = CAMERA_FB_IN_PSRAM;
   c.grab_mode = CAMERA_GRAB_LATEST;
-  return esp_camera_init(&c) == ESP_OK;
+  if (esp_camera_init(&c) != ESP_OK) return false;
+  sensor_t* s = esp_camera_sensor_get();
+  Serial.printf("camera sensor id: 0x%04X%s\n", s->id.PID, s->id.PID == OV3660_PID ? " (OV3660)" : "");
+  if (s->id.PID == OV3660_PID) {        // same settings Espressif's CameraWebServer example uses for OV3660
+    s->set_vflip(s, 1);
+    s->set_brightness(s, 1);
+    s->set_saturation(s, -2);
+  }
+  return true;
 }
 
 static void micBegin() {
