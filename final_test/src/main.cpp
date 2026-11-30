@@ -1,5 +1,7 @@
 // FINAL screen test: OceanLabz AI ESP32-S3 Expansion Board v1.2 + its 1.8" 128x160 TFT, screen plugged into the board.
-// Pins from OceanLabz's own guide (oceanlabz.in/esp32-s3-ai-expansion). No serial, no typing: just watch the screen.
+// Pins from OceanLabz's NEWER guide (oceanlabz.com/posts/esp32-s3-expansion, 27 Oct 2026). No serial, no typing: just watch.
+// That guide also says: the 20-pin-per-side CAM DevKit sits in the 22-pin sockets with ONE EMPTY socket at BOTH ends on each
+// side, and the USB OTG port shares GPIO19/20 with the TFT backlight/reset, so program through the USB UART port only.
 // Slow software SPI (plain pin toggling) so wiring and speed cannot be the problem.
 // It loops 4 drivers. Each shows RED, GREEN, BLUE, then a big letter:
 //   A = QDTech / S6D02A1 (init from github.com/zigwart/Adafruit_QDTech)   B/C/D = ST7735 black/green/red tab
@@ -7,12 +9,12 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7735.h>
 
-#define TFT_RST   1
-#define TFT_CS   45
-#define TFT_DC   38
-#define TFT_MOSI 43
-#define TFT_SCLK 44
-#define TFT_BL   42
+#define TFT_RST  20
+#define TFT_CS    3
+#define TFT_DC   47
+#define TFT_MOSI 21
+#define TFT_SCLK 45
+#define TFT_BL   19
 
 // ---------- S6D02A1 (QDTech) driver, bit-banged ----------
 static void bb(uint8_t b) { for (int i = 7; i >= 0; i--) { digitalWrite(TFT_MOSI, (b >> i) & 1); digitalWrite(TFT_SCLK, HIGH); digitalWrite(TFT_SCLK, LOW); } }
