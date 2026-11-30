@@ -25,7 +25,7 @@ constexpr int SPK_LRC  = 46;
 constexpr int SPK_DIN  = 41;
 constexpr int SPK_BCLK = 14;
 
-// Camera on the ESP32-S3 CAM DevKit (OV2640 / OV5640). Standard pinout for these boards, not tested yet.
+// Camera on the ESP32-S3 CAM DevKit (yours is an OV3660). ESP32-S3-EYE pinout; confirmed by camera_check (picture OK).
 // NOTE: the camera uses GPIO4-13 and 15-18, so those cannot be touch pads while the camera runs.
 constexpr int CAM_XCLK = 15, CAM_SIOD = 4, CAM_SIOC = 5, CAM_VSYNC = 6, CAM_HREF = 7, CAM_PCLK = 13;
 constexpr int CAM_D0 = 11, CAM_D1 = 9, CAM_D2 = 8, CAM_D3 = 10, CAM_D4 = 12, CAM_D5 = 18, CAM_D6 = 17, CAM_D7 = 16;
