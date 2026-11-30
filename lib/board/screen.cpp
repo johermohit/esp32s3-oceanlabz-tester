@@ -8,6 +8,7 @@
 #include <Adafruit_ST7735.h>
 #include "soc/soc.h"
 #include "soc/usb_serial_jtag_reg.h"
+#include "soc/gpio_struct.h"
 #include "board.h"
 
 using namespace pins;
@@ -71,17 +72,47 @@ class QDTech : public Adafruit_GFX {
   void fillScreen(uint16_t c) override { fillRect(0, 0, 128, 160, c); }
 };
 
+// Fast pin writes for big image transfers (about 10x faster than digitalWrite).
+static inline void fastPin(int pin, bool v) {
+  if (pin < 32) { if (v) GPIO.out_w1ts = 1u << pin; else GPIO.out_w1tc = 1u << pin; }
+  else          { if (v) GPIO.out1_w1ts.val = 1u << (pin - 32); else GPIO.out1_w1tc.val = 1u << (pin - 32); }
+}
+static inline void fastByte(uint8_t b) {
+  for (int i = 7; i >= 0; i--) {
+    fastPin(TFT_MOSI, (b >> i) & 1);
+    fastPin(TFT_SCLK, 1);
+    __asm__ __volatile__("nop; nop; nop; nop; nop; nop; nop; nop;");   // keep the clock under ~10 MHz
+    fastPin(TFT_SCLK, 0);
+  }
+}
+
 static QDTech qd;
+static char active = 'A';
 static Adafruit_ST7735 st(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);  // software SPI on the same pins
 
 Adafruit_GFX& screenBegin(char driver) {
   // GPIO19/20 are the ESP32-S3's native USB pins. Free them so they can drive the screen's backlight and reset.
   CLEAR_PERI_REG_MASK(USB_SERIAL_JTAG_CONF0_REG, USB_SERIAL_JTAG_USB_PAD_ENABLE);
   pinMode(TFT_BL, OUTPUT); digitalWrite(TFT_BL, HIGH);
+  active = driver;
   switch (driver) {
     case 'B': st.initR(INITR_BLACKTAB); return st;
     case 'C': st.initR(INITR_GREENTAB); return st;
     case 'D': st.initR(INITR_REDTAB);   return st;
     default:  qd.begin();               return qd;
   }
+}
+
+void screenPushImage(int16_t x, int16_t y, int16_t w, int16_t h, const uint8_t* px) {
+  if (active == 'B' || active == 'C' || active == 'D') {
+    st.startWrite();
+    st.setAddrWindow(x, y, w, h);
+    st.writePixels((uint16_t*)px, (uint32_t)w * h, true, true);   // big-endian pixels
+    st.endWrite();
+    return;
+  }
+  qd.win(x, y, x + w - 1, y + h - 1);
+  digitalWrite(TFT_DC, HIGH); digitalWrite(TFT_CS, LOW);
+  for (int32_t i = (int32_t)w * h * 2; i > 0; i--) fastByte(*px++);
+  digitalWrite(TFT_CS, HIGH);
 }
