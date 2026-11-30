@@ -1,55 +1,64 @@
-# OceanLabz ESP32-S3 AI Expansion Board: hardware POC
+# OceanLabz ESP32-S3 starter
 
-Tests the parts on the board: SSD1306 OLED (I2C), INMP441 mic (I2S), MAX98357A amp (I2S), 1.8" ST7735 TFT (SPI).
+Ready-to-run programs for the **OceanLabz AI ESP32-S3 Expansion Board** with its 1.8" screen, microphone and speaker.
+Open this folder in VS Code, pick a program, press Upload. That's it.
 
 ## What's in here
-| Path | Purpose |
+
+| Program | What it does |
 |---|---|
-| `docs/` | Browser flasher + serial test console (open via `serve.bat` / `serve.sh`) |
-| `docs/firmware-merged.bin` | Prebuilt image for ESP32-S3, 16MB flash, flash at 0x0 |
-| `firmware_source/` | PlatformIO project (`pio run`). Edit pins at the top of `src/main.cpp` |
-| `serve.bat`, `serve.sh` | Start a local web server (needs Python) |
+| `board_check` | Tests the screen. Shows red, green, blue, then a big letter (A, B, C, D) for each screen driver. **Run this first.** |
+| `hello_screen` | Writes "Hello!" and a counter on the screen. The simplest program to start editing. |
+| `mic_meter` | A sound level bar on the screen. Clap, sing or play near the mic. |
+| `speaker_tone` | Plays a C major scale and a short tune through the speaker, with the note name on screen. |
 
-## Quick start (no tools to install except Python)
-1. Plug the board in with a **data** USB-C cable, using the module's **UART** port (the one that shows up as CH340/CP210x).
-2. Double-click `serve.bat` (Windows) or run `./serve.sh`.
-3. Open http://localhost:8000 in **Chrome or Edge**. Web Serial only works there, and only on localhost or https.
-4. Click **Flash test firmware**, pick the port, wait for it to finish. If it can't connect: hold BOOT, tap RESET, release BOOT, retry.
-5. Under **Test**, click **Connect serial**, pick the port again, then use the buttons.
+## One-time setup (about 10 minutes)
 
-The flasher page loads esp-web-tools from unpkg, so it needs internet. Offline fallback: `python -m esptool --chip esp32s3 write_flash 0x0 docs/firmware-merged.bin`.
+1. **Install PlatformIO in VS Code.** Open this folder in VS Code. A pop-up suggests installing **PlatformIO IDE**. Click Install. (Or: Extensions panel, search "PlatformIO IDE", Install.) Restart VS Code when it asks.
+2. **Wait for PlatformIO to finish.** The first time, it downloads the ESP32 tools. The little ant icon appears in the left bar when it is ready.
 
-## Test procedure
-| Button | Expected | If it fails |
-|---|---|---|
-| **I2C scan** | A line `FOUND 0x3C SDA=x SCL=y` (OLED). Takes about a minute. | No hits: OLED not seated, or it is not I2C on a free pin. Hits at other addresses on camera pins are the camera's SCCB bus, ignore them. |
-| **Mic meter** | `rms` jumps when you clap or talk | Stuck at 0: wrong pins, mic not seated or backwards, L/R pin mismatch. Try swapping the mic WS/SCK defines. |
-| **Speaker tone** | 2 s of 440 Hz | Silent: wrong pins, speaker not connected, MAX98357A SD pin held low. Keep the speaker away from your ear. |
-| **TFT colors** | Red, green, blue, white, then "POC OK" | Blank: wrong pins or backlight. Wrong colors or offset: change `INITR_BLACKTAB` to `INITR_GREENTAB` or `INITR_REDTAB`. |
+## Put the hardware together
 
-## Pin map (OceanLabz AI ESP32-S3 Expansion Board v1.2)
-Source: OceanLabz's own guide, https://www.oceanlabz.in/esp32-s3-ai-expansion/ (not their AI Explorer S3 GitHub repo, which is a different board).
+1. **Seat the ESP32 board correctly.** The expansion board has 22 holes per side; the ESP32 board has 20 pins per side. Leave **one empty hole at both ends, on both sides**. If it is pushed to one end, every pin is off by one and nothing works.
+2. **Screen:** plug it into the screen socket. Leave the OLED socket empty (they share pins).
+3. **Jumpers** next to "IO19/TFT_BL" and "IO20/TFT_RST": leave the yellow caps on the **3V3** side.
+4. **USB:** use **one** cable, in the ESP32 board's **UART** port (the one your Mac sees as `usbmodem...` / "USB Single Serial"). Do not use the other port.
 
-| Part | Pins |
+## Run a program
+
+1. In the bottom blue bar, click the **env:** button and pick a program, for example `env:board_check`.
+2. Click the **→ (Upload)** arrow in the bottom bar. Wait for `SUCCESS`.
+3. Optional: click the **plug icon (Serial Monitor)** to see what the board prints.
+
+**First time:** run `board_check`, see which letter looks right on the screen, then open `lib/board/screen.h` and set that letter:
+```cpp
+#define SCREEN_DRIVER 'A'
+```
+All the other programs use that setting.
+
+## Troubleshooting
+
+| Problem | Fix |
 |---|---|
-| TFT (ST7735 128x160, 3.3V) | BL 42, DIN/MOSI 43, CLK 44, D/C 38, CS 45, RST 1 |
-| INMP441 mic | WS 39, SCK 40, SD 41 |
-| MAX98357A amp | LRC 21, BCLK 48, DIN 47 |
+| Screen stays white | Check the ESP32 board has one empty hole at both ends. Run `board_check` again. |
+| Upload fails / "no port" | Use the UART USB port, a data cable (not charge-only). Hold BOOT, tap RST, let go of BOOT, then Upload again. |
+| Serial monitor shows nothing | Click the plug icon after uploading; set speed 115200. |
+| `mic_meter` stays at 0 | The mic pins may differ on your board. Check the labels printed next to the mic socket and compare with `lib/board/board.h`. |
+| No sound from `speaker_tone` | Check the speaker is in the amp's green terminal and the amp is seated. Compare the amp pins with the labels on the board. |
 
-**Wi-Fi monitor (use this while the TFT is on):** after flashing, join the Wi-Fi network `OceanLabz-POC` (no password) and open http://192.168.4.1. It shows the live log and has buttons for every command, and it works while the TFT uses GPIO43/44.
+## Using Copilot
 
-**Serial console:** TFT DIN/CLK use GPIO43/44, which are also UART0. This firmware therefore builds with USB CDC on boot, so open the console on the board's *native* USB-C port. If nothing shows, try the other USB-C port. The TFT test will not work while a UART console owns 43/44.
+Copilot already knows this board: `.github/copilot-instructions.md` tells it the pins and the rules. Good things to ask in Copilot Chat:
+- "Make hello_screen show my band name in big red letters."
+- "Change speaker_tone to play the notes of [a song]."
+- "In mic_meter, make the bar more sensitive."
 
-If the screen stays blank, use **Try presets**, or type `T bl clk mosi dc cs rst` (for example `T42 44 43 38 45 1`) then **TFT colors**. A TFT module plugged one or two header positions off will also look blank: check the seating.
+## Files
 
-## Rebuild from source
-```
-cd firmware_source
-pio run
-```
-On Windows keep the folder path short (under about 100 characters), or PlatformIO fails on long library paths.
-To make a new merged image, run esptool `merge_bin` with bootloader at 0x0, partitions at 0x8000, boot_app0 at 0xe000, firmware at 0x10000.
+- `src/<program>/main.cpp`: one folder per program.
+- `lib/board/board.h`: every pin on the board.
+- `lib/board/screen.h`: the screen driver letter and colours.
+- `docs/board.md`: board details, jumpers and where the pin numbers came from.
+- `platformio.ini`: the list of programs.
 
-## Hardware notes
-- Module: ESP32-S3 N16R8 (16MB flash, 8MB octal PSRAM). GPIO 26-37 are used by flash and PSRAM, so do not use them.
-- INMP441 and MAX98357A are I2S, not I2C. The amp needs 5V and drives a 4-8 ohm speaker.
+The screen driver for letter A is based on [Adafruit_QDTech](https://github.com/zigwart/Adafruit_QDTech) (MIT), which is based on Adafruit's ST7735 library.

@@ -1,0 +1,17 @@
+#pragma once
+#include <Adafruit_GFX.h>
+
+// Which screen driver to use: 'A', 'B', 'C' or 'D'.
+// Run the "board_check" program: it shows the letters one by one. Put the letter that looked right here.
+#ifndef SCREEN_DRIVER
+#define SCREEN_DRIVER 'A'
+#endif
+
+// Starts the screen and returns it, ready to draw on (128 wide x 160 tall).
+//   auto& tft = screenBegin();
+//   tft.fillScreen(BLACK); tft.setCursor(10, 10); tft.print("hi");
+Adafruit_GFX& screenBegin(char driver = SCREEN_DRIVER);
+
+// Colours (16-bit RGB565)
+constexpr uint16_t BLACK = 0x0000, WHITE = 0xFFFF, RED = 0xF800, GREEN = 0x07E0, BLUE = 0x001F,
+                   YELLOW = 0xFFE0, CYAN = 0x07FF, MAGENTA = 0xF81F, ORANGE = 0xFD20, GREY = 0x8410;
