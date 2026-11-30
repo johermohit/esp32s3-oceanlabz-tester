@@ -7,6 +7,7 @@ Open this folder in VS Code, pick a program, press Upload. That's it.
 
 | Program | What it does |
 |---|---|
+| `full_test` | **Everything on one screen:** mic level, touch pads (GPIO4-7), speaker test, and a megaphone that plays the mic back 2 seconds later. Press **BOOT** to switch mode. |
 | `board_check` | Tests the screen. Shows red, green, blue, then a big letter (A, B, C, D) for each screen driver. **Run this first.** |
 | `hello_screen` | Writes "Hello!" and a counter on the screen. The simplest program to start editing. |
 | `mic_meter` | A sound level bar on the screen. Clap, sing or play near the mic. |
@@ -36,6 +37,11 @@ Open this folder in VS Code, pick a program, press Upload. That's it.
 ```
 All the other programs use that setting.
 
+## Touch pads
+
+The screen is not a touch screen. But the ESP32 has touch sensing on GPIO4 to GPIO13, which are on the board's side headers.
+Plug a jumper wire into GPIO4, 5, 6 or 7 and touch its metal end: `full_test` shows it. Unplug the camera ribbon first; the camera uses the same pins.
+
 ## Troubleshooting
 
 | Problem | Fix |
@@ -44,6 +50,7 @@ All the other programs use that setting.
 | Upload fails / "no port" | Use the UART USB port, a data cable (not charge-only). Hold BOOT, tap RST, let go of BOOT, then Upload again. |
 | Serial monitor shows nothing | Click the plug icon after uploading; set speed 115200. |
 | `mic_meter` stays at 0 | The mic pins may differ on your board. Check the labels printed next to the mic socket and compare with `lib/board/board.h`. |
+| Megaphone howls or gets loud | Point the speaker away from the mic, or lower `ECHO_GAIN` in `src/full_test/main.cpp`. |
 | No sound from `speaker_tone` | Check the speaker is in the amp's green terminal and the amp is seated. Compare the amp pins with the labels on the board. |
 
 ## Using Copilot
