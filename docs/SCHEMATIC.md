@@ -37,10 +37,10 @@ This file lists only what we have **seen on the boards** or **tested**, and says
       |      |      |      |      +--------- GPIO0  -> BOOT button
       |      |      |      |
       |      |      |      +-- I2S port 1 --> MAX98357A amp  --> speaker
-      |      |      |             DIN=41  BCLK=14  LRC=46            (PRINTED)
+      |      |      |             DIN=41  BCLK=14  LRC=46            (TESTED)
       |      |      |
       |      |      +-- I2S port 0 <-- INMP441 mic
-      |      |                SD=42  WS=1  SCK=2                     (GUIDE)
+      |      |                SD=42  WS=1  SCK=2                     (TESTED)
       |      |
       |      +-- software SPI --> 1.8" TFT screen
       |               RST=20 CS=3 DC=47 DIN=21 CLK=45 BL=19          (TESTED)
@@ -72,7 +72,7 @@ This file lists only what we have **seen on the boards** or **tested**, and says
 ### OLED socket - PRINTED
 `GND, 3V3, SCL = IO45, SDA = IO21`. Shares pins with the screen: use one or the other.
 
-### Amp socket (top to bottom) - PRINTED
+### Amp socket (top to bottom) - TESTED (megaphone mode in `full_test` played sound)
 
 | Printed label | MAX98357A pin | GPIO |
 |---|---|---|
@@ -84,9 +84,9 @@ This file lists only what we have **seen on the boards** or **tested**, and says
 | IO14 | BCLK | **14** |
 | IO46 | LRC | **46** |
 
-### Mic socket - GUIDE
+### Mic socket - TESTED (megaphone mode in `full_test` played the mic back)
 The socket prints only signal names (L/R, WS, SCK, SD, VDD, GND), no GPIO numbers.
-From the guide: **SD = 42, WS = 1, SCK = 2**. L/R is tied to GND (left channel). Mount the mic so its SD/VDD/GND row matches the board's SD/V/G marks.
+From the guide, now proven working: **SD = 42, WS = 1, SCK = 2**. L/R is tied to GND (left channel). Mount the mic so its SD/VDD/GND row matches the board's SD/V/G marks.
 Note: GPIO2 also drives the **IO2 LED** on the DevKit (SELLER photo), so that LED flickers while the mic runs. Harmless.
 
 ### Camera (DevKit ribbon) - TESTED
@@ -128,6 +128,4 @@ Every GPIO the DevKit brings out, and who uses it:
 
 ## Still open
 - Which screen driver letter (A-D) looks best: run `board_check` and record it here.
-- Mic pins are from the guide only: confirm with `mic_meter` (bar moves when you clap).
-- Speaker: confirm with `speaker_tone` (you hear the scale).
 - Which pins carry the DevKit's `≈` (SD card) marks.

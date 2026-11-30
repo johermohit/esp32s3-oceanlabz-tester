@@ -2,9 +2,8 @@
 // Pin map for the OceanLabz AI ESP32-S3 Expansion Board v1.2 with an ESP32-S3 N16R8 (CAM) DevKit plugged in.
 //
 // Screen pins: printed on the board next to the screen socket, and tested working.
-// Speaker pins: printed on the board next to the amp socket (+, GND, NC, GAIN, IO41, IO14, IO46).
-// Mic pins: the board does not print GPIO numbers at the mic socket; these come from OceanLabz's guide
-//           (https://oceanlabz.com/posts/esp32-s3-expansion). Not tested yet.
+// Speaker pins: printed on the board next to the amp socket (+, GND, NC, GAIN, IO41, IO14, IO46), tested working.
+// Mic pins: from OceanLabz's guide (not printed at the mic socket), tested working (full_test megaphone).
 
 namespace pins {
 // 1.8" TFT screen (128 x 160)
