@@ -8,6 +8,7 @@ Open this folder in VS Code, pick a program, press Upload. That's it.
 | Program | What it does |
 |---|---|
 | `full_test` | **Everything on one screen:** mic level, touch pads (GPIO4-7), speaker test, and a megaphone that plays the mic back 2 seconds later. Press **BOOT** to switch mode. |
+| `camera_check` | Short, safe camera test: reads the camera chip, takes 3 pictures, shows one, then switches the camera off. **Run this before `camera_mic`.** |
 | `camera_mic` | Camera picture on the top half, a mic ring on the bottom. Make noise: the picture tints red, glitches, then inverts. |
 | `board_check` | Tests the screen. Shows red, green, blue, then a big letter (A, B, C, D) for each screen driver. **Run this first.** |
 | `hello_screen` | Writes "Hello!" and a counter on the screen. The simplest program to start editing. |
