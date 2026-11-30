@@ -8,7 +8,6 @@ Open this folder in VS Code, pick a program, press Upload. That's it.
 | Program | What it does |
 |---|---|
 | `full_test` | **Everything on one screen:** mic level, touch pads (GPIO4-7), speaker test, and a megaphone that plays the mic back 2 seconds later. Press **BOOT** to switch mode. |
-| `pot_synth` | Turn a 10k pot on GPIO4 to change the pitch of a tone; the screen shows the note. Camera unplugged. |
 | `camera_check` | Short, safe camera test: reads the camera chip, takes 3 pictures, shows one, then switches the camera off. **Run this before `camera_mic`.** |
 | `camera_live` | Live camera on the whole screen. Press **BOOT** to switch between wide and rotated views. |
 | `camera_stream` | Sends the camera picture and mic level to your Mac over the USB cable. See **Watch the camera on your Mac** below. |

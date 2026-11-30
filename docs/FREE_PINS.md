@@ -20,19 +20,6 @@ So with everything running, the only pins with nothing on them are 38, 39, 40, a
 | **4 to 13** | 10 pins, all **touch-sensitive**. Plug a jumper wire in and touch its end: drum pads, a mini keyboard. |
 | **15, 16, 17, 18** | 4 normal pins. |
 
-## Analog pins (pots, light sensors, anything that gives a voltage)
-
-Only **GPIO1 to GPIO20** can read analog values (ADC). **38, 39, 40 cannot.**
-With everything running, all of 1-20 are taken, so for a pot you need to **unplug the camera**. Then:
-
-| GPIO | Analog? | Notes |
-|---|---|---|
-| **4, 5, 6, 7, 8, 9, 10** | Yes, ADC1 | **Best choice.** Works with Wi-Fi on. |
-| 11, 12, 13, 15, 16, 17, 18 | Yes, ADC2 | Does not work while Wi-Fi is on. |
-
-Pot wiring: outer legs to **VCC** (rail jumper on 3V3) and **GND**, middle leg to the GPIO. `analogRead(4)` gives 0 to 4095.
-Example program: `pot_synth` (pot on GPIO4 sets the pitch).
-
 ## Do not use
 
 | GPIO | Why |
