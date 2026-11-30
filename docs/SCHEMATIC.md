@@ -67,7 +67,7 @@ This file lists only what we have **seen on the boards** or **tested**, and says
 | 8 | GND | 8 GND | ground |
 
 - **BL / RST jumpers** (yellow caps, next to "IO19/TFT_BL" and "IO20/TFT_RST"): caps on the **3V3** side = backlight always on, reset held high (how the kit ships, and how it works). Caps on the IO side = GPIO19/20 control them. PRINTED, TESTED.
-- Screen driver letter (A/B/C/D in `board_check`): **not recorded yet**. Code default is A.
+- Screen driver: **A = QDTech / Samsung S6D02A1** (the code default). TESTED: every program draws correctly with it.
 
 ### OLED socket - PRINTED
 `GND, 3V3, SCL = IO45, SDA = IO21`. Shares pins with the screen: use one or the other.
@@ -127,5 +127,4 @@ Every GPIO the DevKit brings out, and who uses it:
 - **Without the camera:** add GPIO4-13 and 15-18 (14 more pins; 4-13 work as touch pads).
 
 ## Still open
-- Which screen driver letter (A-D) looks best: run `board_check` and record it here.
 - Which pins carry the DevKit's `≈` (SD card) marks.

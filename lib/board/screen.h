@@ -2,7 +2,8 @@
 #include <Adafruit_GFX.h>
 
 // Which screen driver to use: 'A', 'B', 'C' or 'D'.
-// Run the "board_check" program: it shows the letters one by one. Put the letter that looked right here.
+// 'A' (QDTech / S6D02A1) is confirmed working on this kit's screen. Only change it for a different screen;
+// the "board_check" program shows all four so you can pick.
 #ifndef SCREEN_DRIVER
 #define SCREEN_DRIVER 'A'
 #endif
